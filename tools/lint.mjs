@@ -65,6 +65,13 @@ for (const f of pages) {
     if (offer && rel !== 'attars/discovery-trio/index.html') say(f, 'D45: JSON-LD offer on a page that sells nothing alone (only the 3-pack has a price)');
     if (offer && !/"price"\s*:\s*"24\.99"\s*,\s*"priceCurrency"\s*:\s*"USD"/.test(s)) say(f, 'D45: the 3-pack offer is "24.99" USD');
     if (offer && /coming soon/i.test(vis) && !/"availability"\s*:\s*"https:\/\/schema\.org\/OutOfStock"/.test(s)) say(f, 'D45: a coming-soon offer is OutOfStock (nothing can be bought yet)');
+    // Merchant listings (Search Console, 2026-12-10: missing "hasMerchantReturnPolicy" in "offers"). The founder's
+    // word, 2026-12-10: "No returns". The offer says returns are not permitted, and the page says so in its spec list.
+    if (offer && !/"hasMerchantReturnPolicy"\s*:\s*\{"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https:\/\/schema\.org\/MerchantReturnNotPermitted"\}/.test(s)) say(f, 'merchant listing: the offer\'s return policy is no returns (founder, 2026-12-10)');
+    if (offer && !/<dt>Returns<\/dt><dd>All sales are final\. We don&rsquo;t accept returns\.<\/dd>/.test(s)) say(f, 'merchant listing: the page states the no-returns policy that its JSON-LD gives Google');
+    // Merchant listings (Search Console, 2026-12-10: missing "shippingDetails" in "offers"). The page says
+    // "free US shipping", so the offer carries a $0 rate to the US and nothing else is claimed.
+    if (offer && !/"shippingDetails"\s*:\s*\{"@type":"OfferShippingDetails","shippingRate":\{"@type":"MonetaryAmount","value":"0","currency":"USD"\},"shippingDestination":\{"@type":"DefinedRegion","addressCountry":"US"\}/.test(s)) say(f, 'merchant listing: the offer\'s shippingDetails is free US shipping, as the page says');
   }
   for (const m of s.matchAll(/([\d.]+)(?:&nbsp;| )fl(?:&nbsp;| )oz((?:&nbsp;| )\(6(?:&nbsp;| )ml\))?/g)) if (m[1] !== '0.20' || !m[2]) say(f, 'D45: net contents not "0.20 fl oz (6 ml)": ' + m[0]);
   // In visible text the figure never breaks across lines (no plain space anywhere inside it), and any
