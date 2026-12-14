@@ -2,17 +2,22 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/assets/og.jpg", "destination": "/assets/og/vigyaan.jpg", "permanent": true },
-    { "source": "/shop", "destination": "/attars/", "permanent": true },
-    { "source": "/shop/", "destination": "/attars/", "permanent": true },
-    { "source": "/shop/:slug", "destination": "/attars/:slug/", "permanent": true },
-    { "source": "/shop/:slug/", "destination": "/attars/:slug/", "permanent": true },
-    { "source": "/assets/og/attars.jpg", "destination": "/assets/og/attars-3-pack.jpg", "permanent": true },
     { "source": "/aura/privacy", "destination": "/aura/privacy.html", "permanent": true },
     { "source": "/aura/privacy/", "destination": "/aura/privacy.html", "permanent": true },
     { "source": "/aura/terms", "destination": "/aura/terms.html", "permanent": true },
     { "source": "/aura/terms/", "destination": "/aura/terms.html", "permanent": true },
     { "source": "/aura/delete-account", "destination": "/aura/delete-account.html", "permanent": true },
-    { "source": "/aura/delete-account/", "destination": "/aura/delete-account.html", "permanent": true }
+    { "source": "/aura/delete-account/", "destination": "/aura/delete-account.html", "permanent": true },
+    { "source": "/attars", "destination": "/", "permanent": true },
+    { "source": "/attars/:path*", "destination": "/", "permanent": true },
+    { "source": "/cart", "destination": "/", "permanent": true },
+    { "source": "/cart/:path*", "destination": "/", "permanent": true },
+    { "source": "/wholesale", "destination": "/", "permanent": true },
+    { "source": "/wholesale/:path*", "destination": "/", "permanent": true },
+    { "source": "/shop", "destination": "/", "permanent": true },
+    { "source": "/shop/:path*", "destination": "/", "permanent": true },
+    { "source": "/assets/og/attars.jpg", "destination": "/assets/og/vigyaan.jpg", "permanent": true },
+    { "source": "/assets/og/attars-3-pack.jpg", "destination": "/assets/og/vigyaan.jpg", "permanent": true }
   ],
   "rewrites": [
     { "source": "/brand/v1.0/:f(SHA256SUMS|VERSION)/", "destination": "/brand/v1.0/:f" },

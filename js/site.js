@@ -3,8 +3,8 @@
  * Phone menu: the <details class="menu"> works without JS; this adds Esc and
  * tap-outside to close it.
  *
- * There is no request list or cart any more: the attars are "coming soon" and
- * the site takes no orders and no payments (founder, D36/D45, October 2026).
+ * There is no request list or cart any more: the attar line stopped (founder,
+ * D76, December 2026) and the site takes no orders and no payments.
  * The old list's storage key, localStorage['vigyaan-request'], is no longer
  * read or written. Any future order flow must use a NEW key, so a list saved
  * under the old prices can never come back.
