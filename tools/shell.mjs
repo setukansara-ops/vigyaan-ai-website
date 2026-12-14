@@ -8,19 +8,19 @@
 //
 // Markers (the JSON options are optional):
 //   <!-- shell:head {"world":"aura"} --> … <!-- /shell:head -->
-//   <!-- shell:header {"world":"attar","current":"attar"} --> … <!-- /shell:header -->
+//   <!-- shell:header {"world":"aura","current":"aura"} --> … <!-- /shell:header -->
 //   <!-- shell:footer --> … <!-- /shell:footer -->
 //   <!-- shell:scripts --> … <!-- /shell:scripts -->
 //
 // A NEW LINE, every step (the same list heads css/house.css):
 //   1. css/house.css: a [data-world="<key>"] token block with every token the
-//      Aura and Attars blocks set (--bg … --accent-ink, --glow, --halo,
+//      Aura block sets (--bg … --accent-ink, --glow, --halo,
 //      --door-bg, --door-texture), plus a body[data-world="<key>"] background
 //   2. LINES below: key, name, href, brand, dot + dotGlow colours, menuNote,
 //      footer links and note. Then run this script: the header, phone menu,
 //      footer column (and the footer's --lines column count), the footer's
 //      brand list and every dot are written from LINES
-//   3. copy /attars/ to /<line>/ (products at /<line>/<product>/)
+//   3. a folder for the line, /<line>/, its pages using <body data-world="<key>">
 //   4. home page: one <article class="door" data-world="<key>"> in .doors;
 //      the door takes its colours from the token block, no CSS of its own
 //
@@ -37,7 +37,7 @@ const PLAY = 'https://play.google.com/store/apps/details?id=ai.vigyaan.aura';
 // sends /css/house.css and /js/site.js with max-age=14400 (4 hours) while pages revalidate on
 // every visit, so a returning visitor would get new HTML on the old CSS/JS. Bump ASSET_V whenever
 // a change to house.css or site.js must land together with the pages, then run this script.
-const ASSET_V = '2026-10-21b';
+const ASSET_V = '2026-12-14';
 
 // The lines, in the order they appear in the nav, the menu and the footer.
 const LINES = [
@@ -54,16 +54,6 @@ const LINES = [
       ['For campuses', '/aura/campus/'],
     ],
     note: 'A wellness companion for adults 18+. Not therapy, and not a crisis service.',
-  },
-  {
-    key: 'attar', name: 'Attars', href: '/attars/', menuNote: 'the oils',
-    brand: 'Attars by Vigyaan&trade;', dot: '#d9b26a', dotGlow: 'rgba(217,170,96,.8)',
-    footer: [
-      ['The oils', '/attars/#oils'],
-      ['The 3-pack <span class="fsoon">coming soon</span>', '/attars/discovery-trio/'],
-      ['Wholesale', '/wholesale/'],
-    ],
-    note: 'Alcohol-free perfume oils. Cosmetics, not medicine.',
   },
 ];
 
@@ -82,8 +72,8 @@ const cur = on => (on ? ' aria-current="page"' : '');
 const ICON_V = '3';
 
 // The house branch also sets apple-mobile-web-app-title, the name "Add to Home Screen" gives the
-// icon on an iPhone. Without it Safari offers the page <title> ("Vigyaan — Aura, attars, and what
-// comes next"), which the home screen cuts off. Apple: "By default, the <title> tag is used" (Safari
+// icon on an iPhone. Without it Safari offers the page <title> ("Vigyaan — Aura, and what comes
+// next"), which the home screen cuts off. Apple: "By default, the <title> tag is used" (Safari
 // Web Content Guide, Configuring Web Applications). The Aura branch is unchanged.
 function head({ world = 'house' } = {}) {
   const icon = world === 'aura'
@@ -105,7 +95,6 @@ function header({ world = 'house', current = '' } = {}) {
     ...LINES.map(l => `      <a href="${l.href}"${cur(current === l.key)}>${dot(l.key)}${l.name}</a>`),
     `      <a href="/studio/"${cur(current === 'studio')}>Studio</a>`,
     world === 'aura' ? `      <a href="/aura/#support"${cur(current === 'help')}>Help</a>` : '',
-    world === 'attar' ? `      <a href="/wholesale/"${cur(current === 'wholesale')}>Wholesale</a>` : '',
   ].filter(Boolean).join('\n');
   const end = [
     // On /aura/ itself the pill jumps to the store badges in the hero; on the
@@ -117,8 +106,6 @@ function header({ world = 'house', current = '' } = {}) {
     `          <a href="/"${cur(current === 'home')}><span>Vigyaan</span>${current === 'home' ? here : '<small>home</small>'}</a>`,
     ...LINES.map(l => `          <a href="${l.href}"${cur(current === l.key)}><span>${dot(l.key)}${l.name}</span>${current === l.key ? here : `<small>${l.menuNote}</small>`}</a>`),
     `          <a href="/studio/"${cur(current === 'studio')}><span>Studio</span>${current === 'studio' ? here : '<small>about us</small>'}</a>`,
-    world === 'attar' ? `          <a href="/attars/discovery-trio/"><span>The 3-pack</span><small>coming soon</small></a>` : '',
-    world === 'attar' ? `          <a href="/wholesale/"${cur(current === 'wholesale')}><span>Wholesale</span><small>for shops</small></a>` : '',
     `          <a href="/aura/#support"><span>Aura help</span><small>support</small></a>`,
   ].filter(Boolean).join('\n');
   return `
@@ -170,7 +157,7 @@ ${cols}
         <ul>
           <li><span class="mail-k">Aura help</span><a class="mail" href="mailto:support@vigyaan.ai">support@vigyaan.ai</a></li>
           <li><span class="mail-k">Privacy &amp; your data</span><a class="mail" href="mailto:privacy@vigyaan.ai">privacy@vigyaan.ai</a></li>
-          <li><span class="mail-k">Attars &amp; the studio</span><a class="mail" href="mailto:setu@vigyaan.ai">setu@vigyaan.ai</a></li>
+          <li><span class="mail-k">The studio</span><a class="mail" href="mailto:setu@vigyaan.ai">setu@vigyaan.ai</a></li>
           <li><a href="/studio/">About the studio</a></li>
         </ul>
       </div>
